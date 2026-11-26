@@ -5,6 +5,8 @@ import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const out=join(root,'site'), design=join(root,'build/design');
+const websitePath = '/sites-web/';
+const websitePage = websitePath.slice(1) + 'index.html';
 const files=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]);
 const match=(s,re)=>s.match(re)?.[0]||'';
 const integrationFR=read(join(out,'industries/construction/index.html'),'utf8');
@@ -24,7 +26,7 @@ for(const f of files(design).filter(f=>f.endsWith('.html'))){
  const rel=f.slice(design.length+1),target=join(out,rel),preview=read(f,'utf8');
  const original=existsSync(target)?read(target,'utf8'):null;
  const industry=/^(en\/)?industries\/[^/]+\/index.html$/.test(rel);
- const newPage=['sites-web.html','industries/index.html','ressources/index.html'].includes(rel);
+ const newPage=[websitePage,'industries/index.html','ressources/index.html'].includes(rel);
  const custom=rel==='index.html'||newPage||!original||industry;
  let html;
  if(!custom){
@@ -54,7 +56,7 @@ for(const f of files(design).filter(f=>f.endsWith('.html'))){
   const url='https://essentielpme.com/'+rel.replace(/index.html$/,'');
   if(!html.includes('name="description"'))extra+='<meta name="description" content="'+description+'">';
   extra+='<meta property="og:url" content="'+url+'"><meta property="og:type" content="website"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+description+'"><meta property="og:image" content="https://essentielpme.com/assets/img/og-cover.png">';
-  extra+='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':industry||rel==='sites-web.html'?'Service':'WebPage',name:title,description,url,provider:{'@type':'Organization',name:'Essentiel PME',url:'https://essentielpme.com/'}})+'</script>';
+  extra+='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':industry||rel===websitePage?'Service':'WebPage',name:title,description,url,provider:{'@type':'Organization',name:'Essentiel PME',url:'https://essentielpme.com/'}})+'</script>';
   if(industry){
    const integration=rel.startsWith('en/')?integrationEN:integrationFR;
    extra += [...head(integration).matchAll(/<(?:script|link)[^>]*(?:booking\/|industry-landing.mjs)[^>]*>(?:<\/script>)?/g)].map(m=>m[0]).join('');
@@ -72,7 +74,7 @@ for(const f of files(design).filter(f=>f.endsWith('.html'))){
    }
   }
   // Base CSS supplies consent UI styling; approved design overrides remain later in the cascade.
-  html=html.replace('<head>','<head><link rel="stylesheet" href="'+(['index.html','sites-web.html'].includes(rel)?'/assets/css/design-consent.css':'/assets/css/styles.css')+'">').replace('</head>',extra+'</head>').replace(/(<body[^>]*>)/,'$1'+noscript);
+  html=html.replace('<head>','<head><link rel="stylesheet" href="'+(['index.html',websitePage].includes(rel)?'/assets/css/design-consent.css':'/assets/css/styles.css')+'">').replace('</head>',extra+'</head>').replace(/(<body[^>]*>)/,'$1'+noscript);
  }
  // Production shell has no preview submit handlers or demo styling.
  html=html.replaceAll('/assets/preview-shell.css"','/assets/preview-shell.css?v=20261104"');
@@ -82,5 +84,20 @@ for(const f of files(design).filter(f=>f.endsWith('.html'))){
 const sitemap=join(out,'sitemap.xml');let xml=read(sitemap,'utf8');
 for(const path of added)if(!xml.includes('<loc>https://essentielpme.com'+path+'</loc>'))xml=xml.replace('</urlset>','  <url><loc>https://essentielpme.com'+path+'</loc></url>\n</urlset>');
 write(sitemap,xml);
-write(join(out,'llms.txt'),read(join(out,'llms.txt'),'utf8')+'\n## Sites web WordPress\n- https://essentielpme.com/sites-web.html : forfaits 3 999 $, 6 499 $ et 11 499 $ CAD, taxes en sus.\n');
+write(join(out,'llms.txt'),read(join(out,'llms.txt'),'utf8')+'\n## Sites web WordPress\n- https://essentielpme.com'+websitePath+' : forfaits 3 999 $, 6 499 $ et 11 499 $ CAD, taxes en sus.\n');
+// Keep bookmarks and campaign links working on static previews as well.
+write(join(out, 'sites-web.html'), `<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <title>Création de sites web | Essentiel PME</title>
+  <link rel="canonical" href="https://essentielpme.com${websitePath}">
+  <script>location.replace('${websitePath}' + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url=${websitePath}"></noscript>
+</head>
+<body>
+  <p>Cette page a déménagé. <a href="${websitePath}">Voir les forfaits de création de sites web</a>.</p>
+</body>
+</html>
+`);
 console.log('Approved design applied with production integrations preserved.');
