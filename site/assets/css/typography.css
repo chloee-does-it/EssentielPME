@@ -1,0 +1,27 @@
+/* Shared editorial scale, FR and EN. Conversion widgets retain their own scale. */
+html body:is(.ep-harmonized, .ep-legacy, body) h1:not(dialog *, [role="dialog"] *) {
+  font-size: 52px !important;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+html body:is(.ep-harmonized, .ep-legacy, body) h2:not(dialog *, [role="dialog"] *, form *, header *, footer *, .consent-overlay *, .booking-widget *) {
+  font-size: 42px !important;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+html body:is(.ep-harmonized, .ep-legacy, body) p:not(dialog *, [role="dialog"] *, form *, header *, footer *, .consent-overlay *, .booking-widget *, [data-subscribe-msg], .eyebrow, .lp-eyebrow, .micro, .hero-price-note, .page-crumb, .visual-caption, .media-range, .plan-call-note, .sector-price, .plans-terms, .lp-error, .lp-consent) {
+  font-size: 17px !important;
+  line-height: 1.65;
+}
+html body:is(.ep-harmonized, .ep-legacy, body) p:is(.lead, .hero-intro) {
+  font-size: 18px !important;
+  line-height: 1.65;
+}
+@media (max-width: 1023px) {
+  html body:is(.ep-harmonized, .ep-legacy, body) h1:not(dialog *, [role="dialog"] *) { font-size: 44px !important; }
+  html body:is(.ep-harmonized, .ep-legacy, body) h2:not(dialog *, [role="dialog"] *, form *, header *, footer *, .consent-overlay *, .booking-widget *) { font-size: 40px !important; }
+}
+@media (max-width: 620px) {
+  html body:is(.ep-harmonized, .ep-legacy, body) h1:not(dialog *, [role="dialog"] *) { font-size: 36px !important; }
+  html body:is(.ep-harmonized, .ep-legacy, body) h2:not(dialog *, [role="dialog"] *, form *, header *, footer *, .consent-overlay *, .booking-widget *) { font-size: 30px !important; }
+}

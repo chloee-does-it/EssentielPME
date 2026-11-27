@@ -2273,3 +2273,6 @@ console.log('wrote sitemap.xml, robots.txt, llms.txt');
 
 // Apply approved design while retaining generated production integrations.
 await import('./design-release.mjs');
+
+// Shared typography applies after all design templates.
+await import("./typography.mjs");
