@@ -16,7 +16,7 @@
 - [Publicité en ligne](https://essentielpme.com/publicite/) : les 3 forfaits en détail, inclusions et plateformes.
 - [Plateformes](https://essentielpme.com/plateformes/) : description de chaque plateforme publicitaire et pour qui elle convient.
 - [À propos](https://essentielpme.com/a-propos/) : mission, valeurs et processus en 6 étapes.
-- [Blogue](https://essentielpme.com/blogue/) : conseils publicité en ligne pour PME (articles à venir).
+- [Blogue](https://essentielpme.com/blogue/) : conseils sur les sites web et la publicité en ligne pour les PME.
 - [Contact](https://essentielpme.com/contact/) : formulaire, info@essentielpme.com, 1-844-763-3832, Québec, QC.
 - [Guide : la publicité en ligne pour les PME au Québec](https://essentielpme.com/publicite-en-ligne/) : plateformes, coûts réels 2026 par industrie, les 5 erreurs, délais avant résultats.
 - [Guide : mesurer sa publicité](https://essentielpme.com/mesurer-ses-resultats/) : GA4, pixel Meta et API Conversions, Loi 25, les 6 indicateurs d'un bon rapport.
@@ -42,3 +42,7 @@
 
 ## Sites web WordPress
 - https://essentielpme.com/sites-web/ : forfaits 3 999 $, 6 499 $ et 11 499 $ CAD, taxes en sus.
+
+## Articles du blogue
+- [Site web et publicité en ligne pour les entrepreneurs en construction](https://essentielpme.com/blogue/site-web-publicite-construction/)
+- [Websites and online advertising for construction contractors](https://essentielpme.com/en/blog/websites-online-advertising-construction/)

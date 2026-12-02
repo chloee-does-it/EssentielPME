@@ -64,21 +64,23 @@ async function main(args) {
   const phone = field('phone');
   const interest = field('interest');
   const message = field('message');
-  // Consentement LCAP/CASL aux communications (case facultative, non cochée par défaut)
-  const marketing = data.marketing === true || data.marketing === 'true';
+  const isGuide = String(data.form_type || '') === 'guide';
+  const guideKey = String(data.guide || '');
+  const isConstructionArticle = isGuide && guideKey === 'construction-article';
+  // Le formulaire de l'article sert uniquement à la demande des guides.
+  const marketing = !isConstructionArticle && (data.marketing === true || data.marketing === 'true');
 
-  // Landing pages guides : formulaire court (prénom + courriel seulement)
   const GUIDE_LABELS = {
     'construction': 'Construction',
+    'construction-article': 'Sites web et publicité — Construction',
     'beaute': 'Beauté et bien-être',
     'avocats-notaires': 'Avocats et notaires',
     'pme': 'PME du Québec',
   };
-  const isGuide = String(data.form_type || '') === 'guide';
-  const guide = GUIDE_LABELS[String(data.guide || '')] || '';
+  const guide = Object.hasOwn(GUIDE_LABELS, guideKey) ? GUIDE_LABELS[guideKey] : '';
 
   if (isGuide) {
-    if (!firstname || !lastname || !biz || !EMAIL_RE.test(email) || !guide) {
+    if (!EMAIL_RE.test(email) || !guide || (!isConstructionArticle && (!firstname || !lastname || !biz))) {
       console.error('Validation guide échouée : prénom:', !!firstname, '| nom:', !!lastname, '| entreprise:', !!biz, '| courriel valide:', EMAIL_RE.test(email), '| guide:', data.guide);
       return json(400, { error: 'Champs invalides' });
     }
@@ -130,12 +132,12 @@ async function main(args) {
 
   const html = isGuide
     ? `
-    <h2 style="margin:0 0 12px;">Guide téléchargé (${guide}) : essentielpme.com</h2>
+    <h2 style="margin:0 0 12px;">${isConstructionArticle ? 'Guides demandés' : 'Guide téléchargé'} (${guide}) : essentielpme.com</h2>
     <table style="border-collapse:collapse; font-size:15px;">
       ${row('Guide', guide)}
-      ${row('Prénom', firstname)}
-      ${row('Nom', lastname)}
-      ${row('Entreprise', biz)}
+      ${isConstructionArticle
+        ? row('Langue de l’article', data.locale === 'en' ? 'Anglais' : 'Français')
+        : row('Prénom', firstname) + row('Nom', lastname) + row('Entreprise', biz)}
       ${row('Courriel', email)}
       ${row('Communications (LCAP)', marketing ? 'Oui, mention acceptée au téléchargement (désabonnement offert)' : 'Non')}
       <tr><td colspan="2" style="padding:14px 0 4px; font-weight:bold; border-top:1px solid #ddd;">Provenance</td></tr>
@@ -162,9 +164,11 @@ async function main(args) {
       from,
       to: [to],
       reply_to: email,
-      subject: isGuide
-        ? `Guide téléchargé (${guide}) : ${firstname} <${email}>`
-        : `Demande de contact : ${name} (${biz})`,
+      subject: isConstructionArticle
+        ? `Demande de guides (${guide}) : ${email}`
+        : isGuide
+          ? `Guide téléchargé (${guide}) : ${firstname} <${email}>`
+          : `Demande de contact : ${name} (${biz})`,
       html,
     }),
   });

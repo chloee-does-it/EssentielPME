@@ -88,6 +88,7 @@
     initFaq();
     initContactForm();
     initGuideForm();
+    initConstructionGuideForm();
     initMerci();
     initBlogSubscribe();
     initAnchorScroll();
@@ -265,6 +266,60 @@
       }).catch(function () {}));
 
       Promise.all(jobs).then(go, go);
+    });
+  }
+
+  function initConstructionGuideForm() {
+    var form = document.querySelector('[data-construction-guides]');
+    if (!form) return;
+    var button = form.querySelector('button[type="submit"]');
+    var status = document.querySelector('[data-construction-status]');
+    var downloads = document.querySelector('[data-construction-downloads]');
+    var label = button.textContent;
+    form.hidden = false;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+      var email = form.elements.email.value.trim();
+      var locale = EN ? 'en' : 'fr';
+      var consent = getConsent();
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 10000);
+      button.disabled = true;
+      button.textContent = form.dataset.sending;
+      status.textContent = '';
+
+      try {
+        var response = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            form_type: 'guide',
+            guide: 'construction-article',
+            locale: locale,
+            email: email,
+            attribution: consent && consent.analytics ? getAttribution() : null,
+          }),
+        });
+        if (!response.ok || !(await response.json()).ok) throw new Error('Guide request failed');
+        form.reset();
+        form.hidden = true;
+        downloads.hidden = false;
+        status.textContent = form.dataset.success;
+        downloads.querySelector('a').focus();
+        if (getConsent()?.analytics) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'construction_guides_requested', guide_language: locale });
+        }
+      } catch (error) {
+        status.textContent = form.dataset.error;
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+        button.textContent = label;
+      }
     });
   }
 

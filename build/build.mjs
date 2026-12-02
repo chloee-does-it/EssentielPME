@@ -2100,7 +2100,7 @@ const llms = `# Essentiel PME
 - [Publicité en ligne](${SITE.baseUrl}/publicite/) : les 3 forfaits en détail, inclusions et plateformes.
 - [Plateformes](${SITE.baseUrl}/plateformes/) : description de chaque plateforme publicitaire et pour qui elle convient.
 - [À propos](${SITE.baseUrl}/a-propos/) : mission, valeurs et processus en 6 étapes.
-- [Blogue](${SITE.baseUrl}/blogue/) : conseils publicité en ligne pour PME (articles à venir).
+- [Blogue](${SITE.baseUrl}/blogue/) : conseils sur les sites web et la publicité en ligne pour les PME.
 - [Contact](${SITE.baseUrl}/contact/) : formulaire, ${SITE.email}, ${SITE.phone}, ${SITE.location}.
 - [Guide : la publicité en ligne pour les PME au Québec](${SITE.baseUrl}/publicite-en-ligne/) : plateformes, coûts réels 2026 par industrie, les 5 erreurs, délais avant résultats.
 - [Guide : mesurer sa publicité](${SITE.baseUrl}/mesurer-ses-resultats/) : GA4, pixel Meta et API Conversions, Loi 25, les 6 indicateurs d'un bon rapport.
