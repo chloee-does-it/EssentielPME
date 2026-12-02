@@ -1974,7 +1974,7 @@ function mentionsLegalesPage() {
         <div style="max-width:760px; margin:0 auto;">
           <p style="margin:0 0 12px; font-weight:800; font-size:13px; letter-spacing:var(--tracking-wide); text-transform:uppercase; color:var(--violet);">Informations légales</p>
           <h1 style="font-size:clamp(2.2rem, 3vw + 0.8rem, 3.2rem); margin:0 0 14px;">Mentions légales et confidentialité</h1>
-          <p style="margin:0; color:var(--charbon-500);">Dernière mise à jour&nbsp;: 25 septembre 2026</p>
+          <p style="margin:0; color:var(--charbon-500);">Dernière mise à jour&nbsp;: 2 décembre 2026</p>
         </div>
       </section>
       <section class="section" style="background:#fff;">
@@ -2011,7 +2011,7 @@ function mentionsLegalesPage() {
           ${h3('3.2 Renseignements recueillis')}
           ${ul([
             "<strong>Ce que vous nous fournissez&nbsp;:</strong> nom, courriel, téléphone, nom d'entreprise et détails de votre demande, lorsque vous remplissez un formulaire ou nous écrivez.",
-            "<strong>Ce qui est recueilli automatiquement&nbsp;:</strong> données de navigation (pages visitées, durée, type d'appareil, adresse IP abrégée) via des témoins et outils de mesure décrits à la section 4.",
+            "<strong>Ce qui est recueilli automatiquement&nbsp;:</strong> données de navigation (pages visitées, durée, type d'appareil, provenance de la visite et adresse IP) via des témoins et outils de mesure décrits à la section 4.",
           ])}
           ${h3('3.3 Finalités')}
           ${p("On utilise vos renseignements pour répondre à vos demandes, organiser vos rendez-vous, préparer des soumissions, fournir et facturer nos services, améliorer le Site et respecter nos obligations légales. Avec votre choix « Publicitaires », nous mesurons aussi nos campagnes et associons une réservation à une publicité. On ne vend jamais vos renseignements personnels.")}
@@ -2030,7 +2030,7 @@ function mentionsLegalesPage() {
           ${p('Le Site utilise des témoins et technologies similaires&nbsp;:')}
           ${ul([
             '<strong>Essentiels&nbsp;:</strong> nécessaires au fonctionnement du Site.',
-            "<strong>Mesure d'audience&nbsp;:</strong> Google Analytics 4 et Google Tag Manager, pour comprendre l'utilisation du Site.",
+            "<strong>Mesure d'audience&nbsp;:</strong> Google Analytics 4 et Google Tag Manager nous aident à comprendre comment le site est utilisé. Si vous acceptez les témoins analytiques, Leadfeeder utilise l'adresse IP, les pages consultées et la provenance de la visite pour reconnaître l'entreprise associée à la visite. Le suivi des formulaires dans Leadfeeder est désactivé. Vous pouvez modifier ce choix avec le bouton « Gérer les témoins ».",
             '<strong>Publicité&nbsp;:</strong> pixel Meta et balises Google Ads pour mesurer nos campagnes et présenter des publicités pertinentes. Si vous acceptez « Publicitaires » et réservez, Meta reçoit aussi les données de confirmation et d’identification décrites à la section 3.4.',
           ])}
           ${p("À votre première visite, un bandeau vous permet d'accepter ou de refuser les témoins non essentiels. Vous pouvez aussi les gérer dans les paramètres de votre navigateur.")}
