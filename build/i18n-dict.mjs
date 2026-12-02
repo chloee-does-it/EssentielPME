@@ -689,10 +689,10 @@ export const META_EN = {
     'Contact: reply within 24 business hours | SMB Essentials',
   "Contactez Essentiel PME pour démarrer votre publicité en ligne : formulaire, info@essentielpme.com ou 1-844-763-3832. Réponse d'un humain en 24 heures ouvrables. Québec, QC.":
     'Contact SMB Essentials to start your online advertising: form, info@essentielpme.com or 1-844-763-3832. A reply from a human within 24 business hours. Québec, QC.',
-  'Blogue : conseils publicité en ligne pour PME | Essentiel PME':
-    'Blog: online advertising advice for SMBs | SMB Essentials',
-  'Conseils clairs et sans jargon sur la publicité en ligne pour PME québécoises : coûts, Meta vs Google Ads, reciblage, fiche Google et référencement local.':
-    'Clear, jargon-free advice on online advertising for Quebec SMBs: costs, Meta vs Google Ads, retargeting, Google Business Profile and local SEO.',
+  'Blogue : sites web et publicité pour PME | Essentiel PME':
+    'Blog: websites and advertising for SMBs | SMB Essentials',
+  "Conseils pour les PME du Québec sur les coûts d'un site web, Google Ads, Meta Ads et la mesure des demandes de clients.":
+    'Advice for Quebec small businesses on website costs, Google Ads, Meta Ads and tracking customer enquiries.',
   'Plateformes publicitaires : Meta, Google, LinkedIn, TikTok et plus | Essentiel PME':
     'Advertising platforms: Meta, Google, LinkedIn, TikTok and more | SMB Essentials',
   'Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Reddit, Spotify, Google Ads et ChatGPT : chaque plateforme a sa force. Toutes incluses dans nos forfaits de publicité en ligne.':

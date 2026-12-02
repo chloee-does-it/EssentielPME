@@ -1,6 +1,4 @@
-const origin = 'https://essentielpme.com';
 const image = '/assets/img/lp-construction-detail.webp';
-const author = { '@type': 'Person', name: 'Benoit Arlabosse', url: 'https://www.linkedin.com/in/benoitarlabosse/' };
 
 export const constructionArticles = [
   {
@@ -19,11 +17,10 @@ export const constructionArticles = [
       'Avant d’augmenter le budget de cette campagne, essayez le même parcours que lui. <strong>Pour obtenir des demandes de soumission pertinentes, faites correspondre le service annoncé, la page où le client arrive et les renseignements que vous lui demandez.</strong> Selon ce que vous trouvez, la prochaine étape peut être de corriger une page, de tester une campagne ou de revoir le suivi des soumissions.',
     ],
     position: 'Stratège principal et fondateur',
+    image,
     imageAlt: 'Entrepreneur devant un ordinateur affichant la page web d’un projet résidentiel',
     contents: 'Dans cet article',
     read: 'Lire l’article',
-    featured: 'Article vedette',
-    relatedGuide: ['Le guide de la publicité en ligne pour les PME du Québec', '/publicite-en-ligne/'],
     sections: [
       {
         id: 'par-quoi-commencer',
@@ -104,11 +101,10 @@ export const constructionArticles = [
       'Before increasing your ad budget, try taking the same steps yourself. <strong>To get more relevant quote requests, make sure the service in your ad matches what customers see on the page and what you ask them in the form.</strong> What you find will tell you whether to fix the page, test a campaign or improve how you follow up.',
     ],
     position: 'Lead strategist and founder',
+    image,
     imageAlt: 'Contractor looking at a residential project page on a laptop',
     contents: 'In this article',
     read: 'Read the article',
-    featured: 'Featured article',
-    relatedGuide: ['The online advertising guide for Quebec small businesses', '/en/online-advertising/'],
     sections: [
       {
         id: 'where-to-start',
@@ -174,132 +170,3 @@ export const constructionArticles = [
     },
   },
 ];
-
-function renderSection(section) {
-  const { id, heading, opening, columns, rows, paragraphs, steps, example, closing } = section;
-  return `<section aria-labelledby="${id}">
-    <h2 id="${id}">${heading}</h2>
-    ${opening ? '<p>' + opening + '</p>' : ''}
-    ${rows ? `<div class="editorial-table-wrap">
-      <table class="editorial-table" aria-labelledby="${id}">
-        <thead><tr>${columns.map(column => '<th scope="col">' + column + '</th>').join('')}</tr></thead>
-        <tbody>${rows.map(row => '<tr><th scope="row">' + row[0] + '</th><td>' + row[1] + '</td></tr>').join('')}</tbody>
-      </table>
-    </div>` : ''}
-    ${paragraphs ? paragraphs.map(paragraph => '<p>' + paragraph + '</p>').join('\n    ') : ''}
-    ${steps ? '<ol>' + steps.map(([label, detail]) => '<li><strong>' + label + '</strong> ' + detail + '</li>').join('') + '</ol>' : ''}
-    ${example ? '<p class="editorial-example">' + example + '</p>' : ''}
-    ${closing ? '<p>' + closing + '</p>' : ''}
-  </section>`;
-}
-
-export function renderConstructionArticle(article) {
-  const { guides } = article;
-  return `<main id="contenu">
-  <article>
-    <header class="editorial-hero">
-      <div class="editorial-width">
-        <a class="eyebrow" href="${article.blog}">${article.blogLabel}</a>
-        <h1>${article.title}</h1>
-        <p class="editorial-byline"><a rel="author" href="${author.url}">${author.name}</a> · ${article.position}</p>
-      </div>
-    </header>
-    <div class="editorial-width editorial-body">
-      ${article.intro.map(paragraph => '<p>' + paragraph + '</p>').join('\n      ')}
-      <img class="editorial-cover" src="${image}" alt="${article.imageAlt}" width="1200" height="900">
-      <nav class="editorial-toc" aria-label="${article.contents}">
-        <p><strong>${article.contents}</strong></p>
-        <ul>${article.sections.map(({ id, heading }) => '<li><a href="#' + id + '">' + heading + '</a></li>').join('')}<li><a href="#construction-guides">${guides.title}</a></li></ul>
-      </nav>
-      ${article.sections.map(renderSection).join('\n      ')}
-      <section class="editorial-guides" aria-labelledby="construction-guides">
-        <h2 id="construction-guides">${guides.title}</h2>
-        <p>${guides.details}</p>
-        <form data-construction-guides data-sending="${guides.sending}" data-error="${guides.error}" data-success="${guides.success}" action="/api/contact/submit" method="post" hidden>
-          <label for="construction-guide-email">${guides.email}</label>
-          <input id="construction-guide-email" type="email" name="email" autocomplete="email" maxlength="320" aria-describedby="construction-guide-purpose" required>
-          <p id="construction-guide-purpose" class="editorial-form-note">${guides.purpose} <a href="${guides.privacy[1]}">${guides.privacy[0]}</a></p>
-          <button class="btn btn-primary" type="submit">${guides.button}</button>
-        </form>
-        <p class="editorial-form-status" data-construction-status role="status"></p>
-        <noscript><p>${guides.noscript}</p></noscript>
-        <ul data-construction-downloads hidden>
-          <li><a href="/assets/guides/guide-site-web-construction.pdf" hreflang="fr-CA" download>${guides.website}</a></li>
-          <li><a href="/assets/guides/guide-construction.pdf" hreflang="fr-CA" download>${guides.advertising}</a></li>
-        </ul>
-      </section>
-      <section aria-labelledby="article-sources">
-        <h2 id="article-sources">${article.sources}</h2>
-        <ul>
-          <li><a href="https://support.google.com/google-ads/answer/9510373${article.lang === 'fr' ? '?hl=fr' : ''}">${article.googleSource}</a></li>
-          <li><a href="https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms${article.lang === 'fr' ? '?locale=fr_CA' : ''}">${article.metaSource}</a></li>
-          <li><a href="${article.measurement[1]}">${article.measurement[0]}</a></li>
-          <li><a href="${article.ads[1]}">${article.ads[0]}</a></li>
-        </ul>
-        <p><a class="btn btn-secondary" href="${article.offer[1]}">${article.offer[0]}</a></p>
-      </section>
-    </div>
-  </article>
-</main>`;
-}
-
-export function constructionArticleHead(article) {
-  const url = origin + article.path;
-  const [fr, en] = constructionArticles;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: article.title,
-    description: article.description,
-    inLanguage: article.locale,
-    url,
-    mainEntityOfPage: url,
-    image: origin + image,
-    author,
-    publisher: { '@type': 'Organization', name: 'Essentiel PME', url: origin + '/' },
-  };
-  return `<title>${article.seoTitle} | ${article.brand}</title>
-  <meta name="description" content="${article.description}">
-  <link rel="canonical" href="${url}">
-  <link rel="alternate" hreflang="fr-CA" href="${origin + fr.path}">
-  <link rel="alternate" hreflang="en-CA" href="${origin + en.path}">
-  <link rel="alternate" hreflang="x-default" href="${origin + fr.path}">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="${article.brand}">
-  <meta property="og:locale" content="${article.locale.replace('-', '_')}">
-  <meta property="og:title" content="${article.title}">
-  <meta property="og:description" content="${article.description}">
-  <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${origin + image}">
-  <meta property="og:image:alt" content="${article.imageAlt}">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
-}
-
-export function constructionArticleFeature(article) {
-  return `<section class="section editorial-feature">
-    <div class="section-inner">
-      <div class="editorial-feature-card">
-        <img src="${image}" alt="" width="1200" height="900" loading="lazy">
-        <div>
-          <span class="eyebrow">${article.featured}</span>
-          <h2>${article.title}</h2>
-          <p>${article.description}</p>
-          <a href="${article.path}" class="btn btn-secondary">${article.read} <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <p class="editorial-feature-related"><a href="${article.relatedGuide[1]}">${article.relatedGuide[0]}</a></p>
-    </div>
-  </section>`;
-}
-
-export function constructionArticleTeaser(article) {
-  return `<section class="section editorial-feature">
-    <div class="section-inner">
-      <h2>${article.title}</h2>
-      <p>${article.description}</p>
-      <a href="${article.path}" class="btn btn-secondary">${article.read} <span aria-hidden="true">→</span></a>
-    </div>
-  </section>`;
-}

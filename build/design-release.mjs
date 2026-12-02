@@ -3,10 +3,13 @@
 import {readFileSync as read, writeFileSync as write, readdirSync, existsSync, mkdirSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import { constructionArticles } from './construction-article.mjs';
+import { blogArticlePairs } from './blog-articles.mjs';
 import {
-  constructionArticles, constructionArticleFeature, constructionArticleHead,
-  constructionArticleTeaser, renderConstructionArticle,
-} from './construction-article.mjs';
+ blogArticleHead, blogCollectionSchema, constructionArticleTeaser, renderBlogArticle, renderBlogCollection,
+} from './blog-editorial.mjs';
+const articlePairs = [...blogArticlePairs, constructionArticles];
+const articles = articlePairs.flat();
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const out=join(root,'site'), design=join(root,'build/design');
 const websitePath = '/sites-web/';
@@ -84,10 +87,9 @@ for(const f of files(design).filter(f=>f.endsWith('.html'))){
  const teaser = constructionArticles.find(article => rel === article.industry.slice(1) + 'index.html')
    || (rel === 'ressources/index.html' ? constructionArticles[0] : null);
  if (featured) {
-  html = html.replace(/<!-- Article vedette -->[\s\S]*?(?=<!-- Grille d'articles -->)/,
-   () => constructionArticleFeature(featured) + '\n')
-   .replace(/>DERNIERS ARTICLES<|>LATEST ARTICLES</i, featured.lang === 'fr' ? '>À PARAÎTRE<' : '>UPCOMING ARTICLES<')
-   .replace(/^.*(?:Articles à venir, présentés à titre d'aperçu|Upcoming articles, shown as a preview).*\n/m, '');
+  const localized = articles.filter(article => article.lang === featured.lang);
+  html = html.replace('<!-- Published blog content -->', () => renderBlogCollection(localized))
+   .replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(blogCollectionSchema(localized))}</script></head>`);
  }
  if (teaser) html = html.replace('</main>', () => constructionArticleTeaser(teaser) + '</main>');
  if (featured || teaser) html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/editorial.css"></head>');
@@ -96,20 +98,21 @@ for(const f of files(design).filter(f=>f.endsWith('.html'))){
  html=html.replace(/^[ \t]+$/gm,'');
  mkdirSync(dirname(target),{recursive:true});write(target,html);
 }
-for (const article of constructionArticles) {
- const alternate = constructionArticles.find(page => page !== article);
- const blog = read(join(out, article.blog.slice(1), 'index.html'), 'utf8');
- const articleHeader = header(blog).replace(
-  `class="ep-language" href="${alternate.blog}"`,
-  `class="ep-language" href="${alternate.path}" hreflang="${alternate.locale}"`,
- );
- const target = join(out, article.path.slice(1), 'index.html');
- const html = `<!doctype html>
+for (const pair of articlePairs) {
+ for (const article of pair) {
+  const alternate = pair.find(page => page !== article);
+  const blog = read(join(out, article.blog.slice(1), 'index.html'), 'utf8');
+  const articleHeader = header(blog).replace(
+   `class="ep-language" href="${alternate.blog}"`,
+   `class="ep-language" href="${alternate.path}" hreflang="${alternate.locale}"`,
+  );
+  const target = join(out, article.path.slice(1), 'index.html');
+  const html = `<!doctype html>
 <html lang="${article.lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${constructionArticleHead(article)}
+  ${blogArticleHead(article, pair)}
   <link rel="stylesheet" href="/assets/css/styles.css">
   ${styles}
   <link rel="stylesheet" href="/assets/css/editorial.css">
@@ -119,7 +122,7 @@ for (const article of constructionArticles) {
   ${noscript}
   ${articleHeader}
   <div class="we-page">
-    ${renderConstructionArticle(article)}
+    ${renderBlogArticle(article)}
   </div>
   ${footer(blog)}
   ${consent(blog)}
@@ -127,14 +130,15 @@ for (const article of constructionArticles) {
 </body>
 </html>
 `;
- mkdirSync(dirname(target), {recursive: true});
- write(target, html.replace(/^[ \t]+$/gm, ''));
- added.push(article.path);
+  mkdirSync(dirname(target), {recursive: true});
+  write(target, html.replace(/^[ \t]+$/gm, ''));
+  added.push(article.path);
+ }
 }
 const sitemap=join(out,'sitemap.xml');let xml=read(sitemap,'utf8');
 for(const path of added)if(!xml.includes('<loc>https://essentielpme.com'+path+'</loc>'))xml=xml.replace('</urlset>','  <url><loc>https://essentielpme.com'+path+'</loc></url>\n</urlset>');
 write(sitemap,xml);
-const articleLinks = constructionArticles.map(article =>
+const articleLinks = articles.map(article =>
  `- [${article.title}](https://essentielpme.com${article.path})`
 ).join('\n');
 write(join(out,'llms.txt'),read(join(out,'llms.txt'),'utf8')+'\n## Sites web WordPress\n- https://essentielpme.com'+websitePath+' : forfaits 3 999 $, 6 499 $ et 11 499 $ CAD, taxes en sus.\n\n## Articles du blogue\n'+articleLinks+'\n');

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   SITE, adPackages, includedInAll, faqHome, faqAds, testimonials,
   homeSteps, homeFeatures, aboutProcess, aboutValues, platforms,
-  industries, blogFeatured, blogArticles,
+  industries,
 } from './data.mjs';
 import { DICT, META_EN, norm } from './i18n-dict.mjs';
 import { landingContent, landingFooter, landingTranslations } from './industry-landing.mjs';
@@ -1025,8 +1025,6 @@ ${['On écoute vos objectifs et votre réalité de PME.',
 }
 
 function bloguePage() {
-  const imgPh = (label) => `<div aria-hidden="true" style="position:absolute; inset:0; background:var(--grad-hero); display:flex; align-items:center; justify-content:center;"><span style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--violet); background:rgba(255,255,255,0.8); padding:6px 12px; border-radius:999px;">${label}</span></div>`;
-
   const body = `
       <section style="background:var(--grad-hero); padding:80px 24px 64px; text-align:center;">
         <div style="max-width:720px; margin:0 auto;">
@@ -1036,64 +1034,12 @@ function bloguePage() {
         </div>
       </section>
 
-      <!-- Article vedette -->
-      <section class="section" style="background:#fff; padding-top:72px;">
-        <div class="section-inner">
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:center; background:var(--blanc-casse); border:1px solid var(--border); border-radius:24px; padding:40px;">
-            <div style="border-radius:16px; overflow:hidden; aspect-ratio:16/10; position:relative;">
-              ${imgPh('À venir')}
-            </div>
-            <div style="display:flex; flex-direction:column; gap:14px;">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <span style="font-size:11.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:#fff; background:var(--violet); padding:4px 10px; border-radius:999px;">${blogFeatured.badge}</span>
-                <span style="font-size:13px; color:var(--charbon-500);">${blogFeatured.date}</span>
-              </div>
-              <h2 style="margin:0; font-size:clamp(1.6rem, 1.6vw + 0.8rem, 2.2rem);">${blogFeatured.title}</h2>
-              <p style="margin:0; font-size:15px; color:var(--charbon-500); line-height:1.7;">${blogFeatured.excerpt}</p>
-              <a href="#" class="btn btn-secondary" style="align-self:flex-start;" onclick="return false;">Lire l'article →</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Grille d'articles -->
-      <section class="section" style="background:var(--blanc-casse);">
-        <div class="section-inner">
-          <div class="section-head">
-            <span class="eyebrow">DERNIERS ARTICLES</span>
-            <h2>Lire, comprendre, décider.</h2>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px;">
-${blogArticles.map((a) => `            <article style="background:#fff; border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column;">
-              <div style="aspect-ratio:16/9; position:relative;">
-                ${imgPh('À venir')}
-              </div>
-              <div style="padding:24px 26px 26px; display:flex; flex-direction:column; gap:10px; flex:1;">
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <span style="font-size:11.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--violet); background:var(--lavande-100); padding:4px 10px; border-radius:999px;">${a.cat}</span>
-                  <span style="font-size:12.5px; color:var(--charbon-500);">${a.time}</span>
-                </div>
-                <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--charbon); line-height:1.35;">${a.title}</h3>
-                <p style="margin:0; font-size:14px; color:var(--charbon-500); line-height:1.6; flex:1;">${a.excerpt}</p>
-                <span style="font-size:14px; font-weight:700; color:var(--violet);">Lire l'article →</span>
-              </div>
-            </article>`).join('\n')}
-          </div>
-          <p style="text-align:center; font-size:13px; color:var(--charbon-300); margin:36px 0 0;">Articles à venir, présentés à titre d'aperçu en attendant le lancement officiel.</p>
-        </div>
-      </section>
-
-${ctaBand({ h: 'Un conseil utile par mois, pas plus.', p: 'Recevez nos articles par courriel. Pas de pourriel, désabonnement en un clic.', cta: 'S\'abonner à l\'infolettre →', href: '/contact/' })}`;
+      <!-- Published blog content -->`;
 
   return shell({
     path: 'blogue/index.html', root: '/', active: 'aboutGroup', label: 'Blogue',
-    title: 'Blogue : conseils publicité en ligne pour PME | Essentiel PME',
-    desc: 'Conseils clairs et sans jargon sur la publicité en ligne pour PME québécoises : coûts, Meta vs Google Ads, reciblage, fiche Google et référencement local.',
-    jsonld: [{
-      '@context': 'https://schema.org', '@type': 'Blog',
-      name: 'Blogue Essentiel PME', url: `${SITE.baseUrl}/blogue/`, inLanguage: 'fr-CA',
-      blogPost: [blogFeatured, ...blogArticles].map((a) => ({ '@type': 'BlogPosting', headline: jsonEsc(a.title) })),
-    }],
+    title: 'Blogue : sites web et publicité pour PME | Essentiel PME',
+    desc: 'Conseils pour les PME du Québec sur les coûts d’un site web, Google Ads, Meta Ads et la mesure des demandes de clients.',
     body,
   });
 }
