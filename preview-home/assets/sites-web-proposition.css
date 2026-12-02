@@ -34,7 +34,7 @@ body {margin:0;color:#302b34;font-family:Nunito,system-ui,sans-serif}
 .offer details {margin-top:auto;border-top:1px solid #ded7e6;padding-top:12px}
 .web-page summary {cursor:pointer;font-weight:800;color:#493469}
 .offer-link {display:block;margin-top:18px}
-.web-page .terms {margin-top:18px;max-width:110ch}
+.web-page .terms {margin:18px auto 0;max-width:110ch;text-align:center}
 .terms p+p {margin-top:4px}
 .faq-layout {display:grid;grid-template-columns:1fr 1.65fr;gap:60px}
 .faq-layout .text-link {display:inline-block;margin-top:20px}
