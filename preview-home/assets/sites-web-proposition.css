@@ -32,9 +32,8 @@ body {margin:0;color:#302b34;font-family:Nunito,system-ui,sans-serif}
 .offer ul {padding-left:18px;line-height:1.5;margin:16px 0 22px}
 .offer li small {font-size:.875em}
 .offer li+li {margin-top:7px}
-.offer details {margin-top:auto;border-top:1px solid #ded7e6;padding-top:12px}
 .web-page summary {cursor:pointer;font-weight:800;color:#493469}
-.offer-link {display:block;margin-top:18px}
+.offer-link {display:block;margin-top:auto}
 .web-page .terms {margin:18px auto 0;max-width:110ch;text-align:center}
 .terms p+p {margin-top:4px}
 .faq-layout {display:grid;grid-template-columns:1fr 1.65fr;gap:60px}
