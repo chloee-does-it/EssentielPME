@@ -60,10 +60,21 @@ body .we-page main.inside-page > section:first-child,
 .platform-index a:hover {border-color:var(--purple)}
 .inside-page .plat-grid {gap:18px}
 .inside-page .plat-card {align-self:start;border-color:var(--line);border-radius:16px;box-shadow:none;transform:none}
-.inside-page .platform-details {border-top:1px solid var(--line);padding-top:12px}
-.platform-details summary {cursor:pointer;color:var(--purple);font-size:15px;font-weight:800}
-.platform-details[open] > :not(summary) {margin-top:14px}
-.inside-page .platform-details [style*="grid-template-columns"] {grid-template-columns:1fr !important}
+.inside-platforms .plat-card .plat-more {opacity:1;transform:none}
+.platform-dialog {
+  position:fixed;inset:0;margin:auto;
+  width:min(760px,calc(100% - 32px));max-height:85vh;max-height:85dvh;
+  overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+  padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:20px;
+  background:#fff;color:var(--ink);box-shadow:0 20px 64px #26133333;
+}
+.platform-dialog::backdrop {background:rgb(38 24 50 / 58%)}
+.platform-dialog .plat-close {width:44px;height:44px}
+.platform-dialog .plat-close + div {padding-right:42px}
+html:has(.platform-dialog[open]) {overflow:hidden}
+@media(max-width:700px) {
+  .platform-dialog [style*="grid-template-columns"] {grid-template-columns:minmax(0,1fr) !important}
+}
 .inside-page .packages {background:#f7f5fa}
 .inside-page .pkg {border:1px solid var(--line);border-radius:16px;box-shadow:none;transform:none;padding:clamp(20px,2.3vw,30px)}
 .inside-page .pkg.featured {border-color:#8062a9}
