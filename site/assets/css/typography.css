@@ -9,7 +9,7 @@ html body:is(.ep-harmonized, .ep-legacy, body) h2:not(dialog *, [role="dialog"] 
   line-height: 1.2;
   overflow-wrap: break-word;
 }
-html body:is(.ep-harmonized, .ep-legacy, body) p:not(dialog *, [role="dialog"] *, form *, header *, footer *, .consent-overlay *, .booking-widget *, [data-subscribe-msg], .eyebrow, .lp-eyebrow, .micro, .hero-price-note, .page-crumb, .visual-caption, .media-range, .plan-call-note, .sector-price, .plans-terms, .lp-error, .lp-consent) {
+html body:is(.ep-harmonized, .ep-legacy, body) p:not(dialog *, [role="dialog"] *, form *, header *, footer *, .consent-overlay *, .booking-widget *, .web-page .terms *, [data-subscribe-msg], .eyebrow, .lp-eyebrow, .micro, .hero-price-note, .page-crumb, .visual-caption, .media-range, .plan-call-note, .sector-price, .plans-terms, .lp-error, .lp-consent) {
   font-size: 17px !important;
   line-height: 1.65;
 }

@@ -84,7 +84,7 @@ const pairs = [
             ['Essentiel Plus · $6,499', 'Up to eight pages, with keyword research, advanced SEO and one landing page with tested form tracking.'],
             ['Essentiel Performance · $11,499', 'Up to twelve pages, two landing pages, a CRM connection, a reporting dashboard and tracking for up to five actions.'],
           ],
-          closing: 'Landing pages count toward the package limit. A standard domain and hosting are included for the first year. See the <a href="/sites-web/" hreflang="fr-CA">current website packages (French)</a> for full details.',
+          closing: 'Landing pages count toward the package limit. A standard domain and hosting are included for the first year. See the <a href="/en/websites/">current website packages</a> for full details.',
         },
         {
           id: 'what-affects-cost', heading: 'What affects the cost of a website?',
@@ -109,7 +109,7 @@ const pairs = [
           closing: 'If your site already gets traffic, first look for the point where visitors stop. A problem on one page may call for a focused update. <a href="/en/blog/website-traffic-few-leads/">See how to diagnose a site that gets traffic but few enquiries.</a>',
         },
       ],
-      references: [['Current WordPress packages (French)', '/sites-web/'], ['Websites and advertising for construction contractors', '/en/blog/websites-online-advertising-construction/']],
+      references: [['Current WordPress packages', '/en/websites/'], ['Websites and advertising for construction contractors', '/en/blog/websites-online-advertising-construction/']],
       offer: ['Discuss your website project', '/en/contact/'],
     },
   ],
