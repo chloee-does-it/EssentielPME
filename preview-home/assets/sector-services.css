@@ -11,3 +11,33 @@
  .lp-content .sector-web-plans article{padding:28px}
  .lp-content .sector-note{margin:28px 0 24px}
 }
+
+/* Download panel on individual industry pages. */
+.inside-sector .sector-guide-jump,
+.inside-sector .sector-general-guide {
+  display:inline-block;
+  margin-top:14px;
+  color:#503286;
+  font-weight:800;
+  text-underline-offset:3px;
+}
+.inside-sector .sector-guide {
+  display:grid;
+  grid-template-columns:120px minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,48px);
+  margin-top:clamp(30px,5vw,56px);
+  padding:clamp(22px,4vw,44px);
+  border-radius:20px;
+  background:#f5f1f8;
+}
+.sector-guide img {display:block;width:100%;height:auto;border-radius:4px}
+.inside-sector .sector-guide h3 {margin:6px 0 8px}
+.inside-sector .sector-guide p {max-width:65ch}
+.inside-sector .sector-guide .guide-format {font-size:13px;font-weight:800;color:#64428b}
+.inside-sector .sector-guide .lp-cta {margin-top:16px}
+.inside-sector .sector-guide .sector-general-guide {display:block;width:fit-content}
+@media(max-width:640px) {
+  .inside-sector .sector-guide {grid-template-columns:68px minmax(0,1fr);align-items:start;gap:14px}
+  .inside-sector .sector-guide .lp-cta {padding-inline:14px;line-height:1.35}
+}
