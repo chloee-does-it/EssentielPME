@@ -12,3 +12,23 @@
 .ep-industry-services{display:block;padding:0 20px 18px;color:#4b2e83;font-size:13px;font-weight:700}.ep-industry img{object-position:center 38%}
 
 .ep-industry img[src*="sector-restauration-photo-v2"]{object-position:center 12%}
+
+/* Contact details at the end of each page */
+.ep-contact-strip {
+  margin:0;padding:clamp(36px,5vw,64px) 0;background:#f0eaf8;color:#39244f;
+  font-family:Nunito,system-ui,sans-serif;text-align:left;
+}
+.ep-contact-strip-inner {
+  width:min(1100px,calc(100% - 48px));margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+}
+.ep-contact-strip h2 {margin:0;color:#39244f;font-size:clamp(28px,3vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.035em}
+.ep-contact-strip p {max-width:60ch;margin:10px 0 0;color:#53475d;font-size:17px;line-height:1.5}
+.ep-contact-strip-actions {display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0}
+.ep-contact-strip a.ep-contact-strip-button {display:inline-block;padding:13px 24px;border:0;border-radius:28px;background:#503286;color:white;text-decoration:none;font-weight:850}
+.ep-contact-strip a.ep-contact-strip-phone {border:0;color:#503286;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.ep-contact-strip a:focus-visible {outline:3px solid #7959ac;outline-offset:4px}
+@media(max-width:700px) {
+  .ep-contact-strip-inner {flex-direction:column;align-items:flex-start;gap:20px}
+  .ep-contact-strip-actions {flex-flow:row wrap;gap:15px 20px}
+}
