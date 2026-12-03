@@ -1,8 +1,8 @@
 const datePublished = '2026-12-02';
 
 const locales = {
-  fr: { lang: 'fr', locale: 'fr-CA', brand: 'Essentiel PME', blog: '/blogue/', blogLabel: 'Blogue', position: 'Stratège principal et fondateur', contents: 'Dans cet article', sources: 'À consulter', dateLabel: '2 décembre 2026' },
-  en: { lang: 'en', locale: 'en-CA', brand: 'SMB Essentials', blog: '/en/blog/', blogLabel: 'Blog', position: 'Lead strategist and founder', contents: 'In this article', sources: 'Further reading', dateLabel: 'December 2, 2026' },
+  fr: { lang: 'fr', locale: 'fr-CA', brand: 'Essentiel PME', blog: '/blogue/', blogLabel: 'Blogue', contents: 'Dans cet article', sources: 'À consulter', dateLabel: '2 décembre 2026' },
+  en: { lang: 'en', locale: 'en-CA', brand: 'SMB Essentials', blog: '/en/blog/', blogLabel: 'Blog', contents: 'In this article', sources: 'Further reading', dateLabel: 'December 2, 2026' },
 };
 
 const pricingImage = '/assets/img/lp-services-pro-detail.webp';

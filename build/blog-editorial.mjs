@@ -1,5 +1,8 @@
 const origin = 'https://essentielpme.com';
-const author = { '@type': 'Person', name: 'Benoit Arlabosse', url: 'https://www.linkedin.com/in/benoitarlabosse/' };
+export const editorialAuthors = {
+  fr: { '@type': 'Organization', name: 'La rédaction d’Essentiel PME', url: origin + '/blogue/' },
+  en: { '@type': 'Organization', name: 'Essentiel PME Editorial Team', url: origin + '/en/blog/' },
+};
 
 function constructionReferences(article) {
   const french = article.lang === 'fr';
@@ -50,6 +53,7 @@ function renderSection(section) {
 
 export function renderBlogArticle(article) {
   const { guides } = article;
+  const author = editorialAuthors[article.lang];
   const references = article.references || constructionReferences(article);
   return `<main id="contenu">
   <article>
@@ -57,7 +61,7 @@ export function renderBlogArticle(article) {
       <div class="editorial-width">
         <a class="eyebrow" href="${article.blog}">${article.blogLabel}</a>
         <h1>${article.title}</h1>
-        <p class="editorial-byline"><a rel="author" href="${author.url}">${author.name}</a> · ${article.position}${article.datePublished ? ` · <time datetime="${article.datePublished}">${article.dateLabel}</time>` : ''}</p>
+        <p class="editorial-byline"><a rel="author" href="${author.url}">${author.name}</a>${article.datePublished ? ` · <time datetime="${article.datePublished}">${article.dateLabel}</time>` : ''}</p>
       </div>
     </header>
     <div class="editorial-width editorial-body">
@@ -93,7 +97,7 @@ export function blogArticleHead(article, [fr, en]) {
     mainEntityOfPage: url,
     image: origin + article.image,
     ...(article.datePublished ? { datePublished: article.datePublished } : {}),
-    author,
+    author: editorialAuthors[article.lang],
     publisher: { '@type': 'Organization', name: 'Essentiel PME', url: origin + '/' },
   };
   return `<title>${article.seoTitle} | ${article.brand}</title>
