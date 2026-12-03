@@ -27,3 +27,15 @@
   .channel-choice .why-benefits li {display:block}
   .ad-samples {max-width:480px}
 }
+
+.paid-media-intro {
+  display:grid;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  align-items:center;
+  gap:clamp(24px,5vw,64px);
+  padding-block:clamp(32px,4vw,56px);
+}
+.paid-media-intro p {max-width:62ch;color:#5b5364;font-size:17px;line-height:1.6}
+@media(max-width:760px) {
+  .paid-media-intro {grid-template-columns:1fr;gap:14px}
+}
