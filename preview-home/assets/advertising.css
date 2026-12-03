@@ -1,0 +1,29 @@
+.ad-samples {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:clamp(10px,2vw,24px);
+}
+.ad-samples img {display:block;width:100%;height:auto;border-radius:12px}
+.ad-samples img:last-child {margin-top:clamp(24px,5vw,64px)}
+.ads-page .price small {font-size:16px;font-weight:700;letter-spacing:0}
+.ads-page .media-budget {margin-top:10px;font-size:14px}
+.media-budget strong {display:block}
+.channels {display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(28px,5vw,70px)}
+.channels p,.related-site p {margin:14px 0 18px;max-width:52ch;color:#5b5364;line-height:1.55}
+.channel-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:10px}
+.channel-links a {
+  display:grid;justify-items:center;align-content:center;gap:9px;
+  min-height:80px;border:1px solid #ded7e6;border-radius:12px;
+  text-decoration:none;font-size:14px;font-weight:800;
+}
+.channel-links a:hover {background:#f7f5fa}
+.channel-links svg {width:26px;height:26px}
+.channel-choice {margin-top:0}
+.related-site {padding-top:clamp(38px,5vw,64px)}
+.ads-page .guide-link {margin-top:16px}
+@media(max-width:760px) {
+  .channels {grid-template-columns:1fr}
+  .channel-choice .why-benefits li {display:block}
+  .ad-samples {max-width:480px}
+}
