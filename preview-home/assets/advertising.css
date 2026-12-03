@@ -1,11 +1,3 @@
-.ad-samples {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:clamp(10px,2vw,24px);
-}
-.ad-samples img {display:block;width:100%;height:auto;border-radius:12px}
-.ad-samples img:last-child {margin-top:clamp(24px,5vw,64px)}
 .ads-page .price small {font-size:16px;font-weight:700;letter-spacing:0}
 .ads-page .media-budget {margin-top:10px;font-size:14px}
 .media-budget strong {display:block}
@@ -25,7 +17,6 @@
 @media(max-width:760px) {
   .channels {grid-template-columns:1fr}
   .channel-choice .why-benefits li {display:block}
-  .ad-samples {max-width:480px}
 }
 
 .paid-media-intro {
@@ -39,3 +30,24 @@
 @media(max-width:760px) {
   .paid-media-intro {grid-template-columns:1fr;gap:14px}
 }
+
+/* The three creatives keep their own advertising formats at every viewport. */
+.ad-studio {position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.35;width:100%;max-width:620px;margin:auto;}
+.ad-creative {position:absolute;overflow:hidden;border-radius:2.5cqw;box-shadow:0 2cqw 4cqw -1.5cqw #33253f66;}
+.ad-creative img {display:block;width:100%;height:100%;object-fit:cover;}
+.ad-creative small {display:block;font:800 2.1cqw/1.2 Nunito,sans-serif;color:inherit;text-transform:uppercase;letter-spacing:.11em;}
+.ad-creative strong {display:block;font:700 4.8cqw/1 Georgia,serif;letter-spacing:-.045em;}
+.ad-creative.beauty {left:5%;top:3%;width:36%;aspect-ratio:9/16;transform:rotate(-7deg);background:#54241c;color:white;}
+.beauty img {object-position:center 33%;}
+.beauty div {position:absolute;inset:auto 0 0;padding:8cqw 3cqw 4cqw;background:linear-gradient(transparent,#371b18ed);}
+.beauty strong {margin-top:1cqw;font-style:italic;}
+.ad-creative.chalet {right:5%;top:3%;width:49%;aspect-ratio:1;transform:rotate(6deg);background:#1f3937;color:#fcf4df;display:grid;grid-template-rows:auto minmax(0,1fr);}
+.chalet div {padding:3cqw 3.4cqw 2.4cqw;}
+.chalet strong {font:800 4.25cqw/1.05 Nunito,sans-serif;letter-spacing:-.045em;margin-top:1cqw;}
+.chalet img {object-position:50% 52%;}
+.ad-creative.bistro {right:1.5%;bottom:3%;width:59%;aspect-ratio:2.05;display:grid;grid-template-columns:53% 47%;grid-template-rows:minmax(0,1fr);transform:rotate(-4deg);background:#fff2c9;color:#313e22;}
+.bistro img {min-height:0;}
+.bistro div {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:2.5cqw;}
+.bistro strong {margin:1cqw 0 1.5cqw;font-size:4.2cqw;}
+.bistro i {display:inline-block;font:800 1.9cqw/1.2 Nunito,sans-serif;padding:1cqw 1.4cqw;border-radius:3cqw;background:#35432a;color:white;}
+@media(max-width:700px){.ad-studio{max-width:460px;}}
