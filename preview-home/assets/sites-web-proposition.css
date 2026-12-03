@@ -22,6 +22,7 @@ body {margin:0;color:#302b34;font-family:Nunito,system-ui,sans-serif}
 .three {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
 .example a {display:block;position:relative}
 .example img {display:block;width:100%;height:auto;aspect-ratio:1.7;object-fit:cover;border-radius:12px}
+.example .construction-photo {object-position:center top}
 .example a span {position:absolute;bottom:12px;left:12px;padding:5px 12px;border-radius:18px;background:#fff;color:#403049;font-weight:800;font-size:13px}
 .example h3 {margin-top:19px}
 .example p,.offer p {color:#5b5364;line-height:1.5;margin-top:7px}
