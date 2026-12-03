@@ -86,3 +86,10 @@ body {margin:0;color:#302b34;font-family:Nunito,system-ui,sans-serif}
   .why-benefits svg {width:40px;height:40px;padding:8px;margin:0}
   .why-benefits h3 {font-size:20px}
 }
+
+.plus-benefits {padding-top:clamp(42px,5vw,72px)}
+.plus-benefits .three > div {border-top:2px solid #ddd2ea;padding-top:16px}
+.plus-benefits h3 {font-size:22px}
+.plus-benefits h3 span {color:#694797}
+.plus-benefits p {margin-top:10px;font-size:16px;line-height:1.55}
+.plus-benefits small {display:block;margin-top:22px;font-size:13px;line-height:1.6;color:#605668}
