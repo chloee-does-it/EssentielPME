@@ -151,3 +151,22 @@ body .we-page main.inside-page > section:first-child,
   .inside-page .section-head + * {margin-top:22px}
   .inside-page .hero-grid .hero-intro {margin-bottom:20px}
 }
+
+.about-process {background:#f7f5fa}
+.process-paths {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.process-path {
+  display:flex;flex-direction:column;align-items:flex-start;
+  border:1px solid var(--line);border-radius:16px;
+  padding:clamp(22px,3vw,36px);background:#fff;
+}
+.process-path h3 {margin:0 0 16px;font-size:25px;letter-spacing:-.035em;line-height:1.15}
+.process-path ol {margin:0 0 22px;padding-left:1.5em}
+.process-path li {padding-left:4px}
+.process-path li::marker {color:var(--purple);font-weight:850}
+.process-path li+li {margin-top:18px}
+.process-path li p {margin:4px 0 0;color:var(--muted);line-height:1.55}
+.process-path a {margin-top:auto;color:var(--purple);font-weight:800;text-underline-offset:3px}
+.process-combined {max-width:80ch;margin:24px 0 0;line-height:1.6}
+@media(max-width:700px) {
+  .process-paths {grid-template-columns:1fr;gap:16px}
+}
