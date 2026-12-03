@@ -11,6 +11,7 @@ import {
   industries,
 } from './data.mjs';
 import { DICT, META_EN, norm } from './i18n-dict.mjs';
+import { editorialAuthors } from './blog-editorial.mjs';
 import { landingContent, landingFooter, landingTranslations } from './industry-landing.mjs';
 
 
@@ -245,7 +246,7 @@ function footer(root) {
   </footer>`;
 }
 
-function shell({ path, title, desc, active, jsonld = [], body, label, frOnly = false, headExtras = '', landing = false }) {
+function shell({ path, title, desc, active, jsonld = [], body, label, frOnly = false, headExtras = '', landing = false, includeFounder = true }) {
   const root = '/';
   const pagePath = '/' + path.replace(/index\.html$/, '');
   const enPagePath = frOnly ? '/en/' : enPagePathOf(pagePath);
@@ -255,7 +256,9 @@ function shell({ path, title, desc, active, jsonld = [], body, label, frOnly = f
     name: SITE.name, alternateName: SITE.nameEn, url: SITE.baseUrl + '/',
     logo: `${SITE.baseUrl}/assets/img/logo-h-fr-rgb.svg`,
     email: SITE.email, telephone: SITE.phoneIntl,
-    founder: { '@type': 'Person', name: 'Benoit Arlabosse', sameAs: ['https://www.linkedin.com/in/benoitarlabosse/'] },
+    ...(includeFounder ? {
+      founder: { '@type': 'Person', name: 'Benoit Arlabosse', sameAs: ['https://www.linkedin.com/in/benoitarlabosse/'] },
+    } : {}),
     address: { '@type': 'PostalAddress', addressLocality: 'Québec', addressRegion: 'QC', addressCountry: 'CA' },
     sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.linkedin],
   };
@@ -1135,18 +1138,18 @@ const pilSecteurs = (intro) => `${pilP(intro)}
             ${industries.map((i) => `<a href="/industries/${i.key}/" style="font-size:13.5px; font-weight:700; background:var(--lavande-50); border:1px solid var(--lavande-100); border-radius:999px; padding:9px 16px; color:var(--violet); border-bottom:1px solid var(--lavande-100);">${i.label}</a>`).join('\n            ')}
           </div>`;
 
-const pilAuthor = `<div style="margin-top:44px; padding:20px 24px; background:var(--blanc-casse); border:1px solid var(--border); border-radius:16px; font-size:13.5px; color:var(--charbon-500); line-height:1.7;">
-            <strong style="color:var(--charbon);">Rédigé par Benoit Arlabosse, fondateur d'Essentiel PME</strong>. Plus de 15 ans en marketing numérique et gestion de publicité en ligne pour des entreprises québécoises, des PME aux grands comptes. <a href="https://www.linkedin.com/in/benoitarlabosse/" target="_blank" rel="noopener">LinkedIn</a> · Dernière révision&nbsp;: 15 juillet 2026 · Fourchettes de coûts&nbsp;: données internes Essentiel PME (comptes gérés 2025-2026) et documentations officielles des plateformes.
-          </div>`;
-
-const pilAuthorEN = `<div style="margin-top:44px; padding:20px 24px; background:var(--blanc-casse); border:1px solid var(--border); border-radius:16px; font-size:13.5px; color:var(--charbon-500); line-height:1.7;">
-            <strong style="color:var(--charbon);">Written by Benoit Arlabosse, founder of SMB Essentials</strong>. 15+ years in digital marketing and online advertising management for Quebec businesses, from SMBs to major accounts. <a href="https://www.linkedin.com/in/benoitarlabosse/" target="_blank" rel="noopener">LinkedIn</a> · Last revised: July 15, 2026 · Cost ranges: SMB Essentials internal data (managed accounts, 2025-2026) and official platform documentation.
-          </div>`;
+const guideAuthorDetails = {
+  fr: 'Dernière révision&nbsp;: 15 juillet 2026 · Fourchettes de coûts&nbsp;: données internes Essentiel PME (comptes gérés 2025-2026) et documentations officielles des plateformes.',
+  en: 'Last revised: July 15, 2026 · Cost ranges: SMB Essentials internal data (managed accounts, 2025-2026) and official platform documentation.',
+};
 
 const PIL_CTA_FR = { h: 'Les prix sont affichés. Le reste aussi.', p: "On s'occupe de votre publicité et de votre suivi. Réponse d'un humain en 24 heures ouvrables.", cta: 'Parler de mon projet →', href: '/contact/' };
 const PIL_CTA_EN = { h: 'Our prices are published. So is everything else.', p: 'We manage your advertising and your tracking. A reply from a human within 24 business hours.', cta: 'Talk about my project →', href: '/contact/' };
 
-function pilierShell({ path, title, desc, h1, answerBox, toc, content, faq, faqPrefix, label, eyebrow = 'LE GUIDE', faqTitle = 'FAQ', author = pilAuthor, cta = PIL_CTA_FR }) {
+function pilierShell({ path, title, desc, h1, answerBox, toc, content, faq, faqPrefix, label, eyebrow = 'LE GUIDE', faqTitle = 'FAQ', lang = 'fr', cta = PIL_CTA_FR }) {
+  const author = editorialAuthors[lang];
+  const pagePath = '/' + path.replace(/index\.html$/, '');
+  const canonicalPath = lang === 'en' ? enPagePathOf(pagePath) : pagePath;
   const body = `
       <section style="background:var(--grad-hero); padding:76px 24px 56px; text-align:center;">
         <div style="max-width:860px; margin:0 auto;">
@@ -1163,20 +1166,22 @@ function pilierShell({ path, title, desc, h1, answerBox, toc, content, faq, faqP
 ${content}
           ${pilH2('faq', faqTitle)}
 ${faqList(faq, faqPrefix)}
-          ${author}
+          <div style="margin-top:44px; padding:20px 24px; background:var(--blanc-casse); border:1px solid var(--border); border-radius:16px; font-size:13.5px; color:var(--charbon-500); line-height:1.7;">
+            <strong style="color:var(--charbon);">${author.name}</strong> · ${guideAuthorDetails[lang]}
+          </div>
         </div>
       </section>
 ${ctaBand(cta)}`;
 
   return shell({
-    path, label, title, desc, active: 'guides', body,
+    path, label, title, desc, active: 'guides', body, includeFounder: false,
     jsonld: [
       {
         '@context': 'https://schema.org', '@type': 'Article',
-        headline: h1, inLanguage: 'fr-CA', dateModified: '2026-07-15',
-        author: { '@type': 'Person', name: 'Benoit Arlabosse', jobTitle: 'Fondateur, Essentiel PME', sameAs: ['https://www.linkedin.com/in/benoitarlabosse/'] },
+        headline: h1, inLanguage: lang + '-CA', dateModified: '2026-07-15',
+        author,
         publisher: { '@type': 'Organization', name: SITE.name, url: SITE.baseUrl + '/' },
-        mainEntityOfPage: `${SITE.baseUrl}/${path.replace(/index\.html$/, '')}`,
+        mainEntityOfPage: SITE.baseUrl + canonicalPath,
       },
       {
         '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -1444,7 +1449,7 @@ function pilierPubliciteEN() {
     title: 'Online advertising for Quebec SMBs: the complete guide (2026) | SMB Essentials',
     desc: 'Platforms, real 2026 costs by industry and mistakes to avoid: the online advertising guide for Quebec SMBs, by SMB Essentials.',
     h1: 'Online advertising for Quebec SMBs: the complete guide (2026)',
-    eyebrow: 'THE GUIDE', faqTitle: 'FAQ', author: pilAuthorEN, cta: PIL_CTA_EN,
+    eyebrow: 'THE GUIDE', faqTitle: 'FAQ', lang: 'en', cta: PIL_CTA_EN,
     answerBox: "Online advertising puts a Quebec SMB in front of its customers at the moment they're searching, or just before. In the accounts SMB Essentials managed in 2025-2026, costs per click ranged from $0.50 to $15, with realistic minimum budgets of $450 to $900 per month, depending on platform and industry. This guide covers the platforms, real costs by sector, the five most expensive mistakes and how long it takes to see results.",
     toc: [
       ['pourquoi', 'Why in 2026'], ['plateformes', 'Google, Meta or TikTok'], ['couts', 'Real costs'],
@@ -1525,7 +1530,7 @@ function pilierMesureEN() {
     title: 'Measuring your advertising: GA4, Meta pixel and conversions for SMBs (no jargon) | SMB Essentials',
     desc: 'GA4, Meta pixel, conversions and Law 25 explained without jargon: the advertising measurement guide for Quebec SMBs, by SMB Essentials.',
     h1: 'Measuring your advertising: GA4, Meta pixel and conversions for SMBs (no jargon)',
-    eyebrow: 'THE GUIDE', faqTitle: 'FAQ', author: pilAuthorEN, cta: PIL_CTA_EN,
+    eyebrow: 'THE GUIDE', faqTitle: 'FAQ', lang: 'en', cta: PIL_CTA_EN,
     answerBox: "Measuring your advertising means knowing which ad brings calls, bookings or quote requests, and which one burns the budget. For an SMB, three tools are enough: GA4 (free, from Google), the Meta pixel with the Conversions API, and tracking on the actions that matter (call, form, booking). In Quebec, Law 25 frames all of it: consent is required before activating these tools. This guide explains every piece, without jargon, in the order to install them in 2026.",
     toc: [
       ['pourquoi-mesurer', 'Why measure'], ['ga4', 'GA4 in plain language'], ['pixel-meta', 'Meta pixel and Conversions API'],
