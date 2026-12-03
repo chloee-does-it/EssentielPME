@@ -30,6 +30,8 @@ body {margin:0;color:#302b34;font-family:Nunito,system-ui,sans-serif}
 .offer:nth-child(2) {border-color:#8062a9}
 .price {font-size:35px;color:#503286;letter-spacing:-.045em;line-height:1.2;display:block;margin-top:20px}
 .offer ul {padding-left:18px;line-height:1.5;margin:16px 0 22px}
+.offer .offer-inherits {margin:16px 0 0}
+.offer-inherits + ul {margin-top:8px}
 .offer li small {font-size:.875em}
 .offer li+li {margin-top:7px}
 .web-page summary {cursor:pointer;font-weight:800;color:#493469}
